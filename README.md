@@ -1,59 +1,70 @@
-# FixMate — Full-Stack Service Booking & Repair Platform
+# 🔧 FixMate
 
-## Project Name
-**FixMate**
-
-## Purpose
-FixMate is a full-stack home repair and service booking platform designed to connect customers with verified technicians in a reliable, transparent workflow. The platform streamlines service discovery, booking requests, technician job status progression (`requested` → `accepted` → `in-progress` → `completed`), Stripe payment processing, and administrative moderation under strict role-based access control.
+A full-stack platform for booking smart device and home appliance repair services. Customers pay only after the job is completed.
 
 ## Live URL
 - **Live Client Website:** [https://fixmate-client-side.vercel.app/](https://fixmate-client-side.vercel.app/)
 - **Live Server API:** [https://fixmate-server-side.vercel.app](https://fixmate-server-side.vercel.app)
 
-## Admin Credentials (Demo / Test Account)
-> **Note:** These credentials are provided strictly for testing and evaluation purposes.
+## Why FixMate?
 
-- **Role:** Admin
-- **Email:** `jim@gmail.com`
-- **Password:** `Jim28016`
+**The problem:** It is hard to find a trustworthy repair technician. After handing over a device, customers often don't know what is happening with it, and may have to pay before any work is done. Skilled technicians also lack a structured place to show their services and manage jobs.
+
+**The solution:** FixMate connects customers with verified technicians for repairing phones, laptops, ACs, refrigerators, TVs, washing machines and electrical wiring.
+
+**Who it helps**
+- **Customers** find a service, send a request, track the job, and pay only after it is completed.
+- **Technicians** list their services and manage incoming jobs in one place.
+- **Admins** approve services and keep the platform in order.
 
 ## Key Features
-- **Authentication & Role-Based Access Control (RBAC):**
-  - Secure email/password authentication powered by BetterAuth alongside custom JWT verification (`Bearer` token) on protected Express routes.
-  - Strict role-based authorization (`401 Unauthorized` & `403 Forbidden`) separating **Customer**, **Technician**, and **Admin** permissions and preventing cross-user data access.
-- **Customer Portal:**
-  - Browse approved and available repair services with real-time search, category filtering, service mode filtering, and price sorting.
-  - View detailed service information and verified technician profiles before submitting booking requests.
-  - Track personal booking statuses, cancel pending (`requested`) bookings, complete secure online payments via Stripe Checkout for finished jobs, and view payment history.
-- **Technician Portal:**
-  - Create, edit, delete, and toggle availability (`isAvailable`) for personal repair services.
-  - Manage incoming customer booking requests and update job progress through a strict status pipeline (`requested` → `accepted` → `in-progress` → `completed` / `rejected`) with final billing calculation.
-- **Admin Dashboard:**
-  - View platform-wide overview statistics (Total Users, Total Technicians, Pending Services).
-  - Approve or reject technician-submitted services, manage user roles (with self-role-modification protection), monitor all platform bookings, and audit all payment transactions alongside total revenue.
 
-## NPM Packages Used
+**Customer**
+- Search, filter and sort services
+- Send, track and cancel repair requests
+- Pay with Stripe and view payment history
 
-### Client (`fixmate-client`)
-- `next` — React framework with App Router for frontend pages and API routes
-- `react` & `react-dom` — Core UI library
-- `better-auth` — Authentication and session management
-- `lucide-react` — Clean icon library across dashboards and forms
-- `sonner` — Toast notifications for user feedback
-- `tailwindcss` — Utility-first CSS framework for responsive styling
-- `typescript` — Static type checking
+**Technician**
+- Add, edit and delete services, and set availability
+- Accept or reject requests and update job status
+- Set the final bill
 
-### Server (`fixmate-server`)
-- `express` — RESTful backend web framework
-- `mongodb` — Official MongoDB driver for database operations
-- `jsonwebtoken` — JWT signing and verification for route protection
-- `stripe` — Stripe Checkout session creation and payment verification
-- `cors` — Cross-Origin Resource Sharing configuration
-- `dotenv` — Environment variable management
+**Admin**
+- Approve or reject services
+- Manage user roles
+- Monitor bookings, transactions and revenue
 
-## Local Setup
+**Security**
+- BetterAuth authentication
+- JWT-protected APIs with role-based access
 
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/koli0067/fixmate-client.git](https://github.com/koli0067/fixmate-client.git)
-   cd fixmate-client
+## Job Status Flow
+
+`requested → accepted → in-progress → completed → paid`
+
+A requested job can also be rejected or cancelled.
+
+## Tech Stack and Packages
+
+- **Client:** next, react, react-dom, typescript, tailwindcss, better-auth, lucide-react, sonner
+- **Server:** express, mongodb, jsonwebtoken, cors, dotenv, stripe
+- **Services:** Stripe (test mode), ImgBB
+
+## Run Locally
+
+```bash
+git clone https://github.com/koli0067/fixmate-client
+cd fixmate-client
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Create a `.env.local` file with the required keys first.
+
+## Demo Accounts
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | jim@gmail.com | Jim28016 |
+
+**Customer / Technician:** Create your own account from the Sign Up page.
