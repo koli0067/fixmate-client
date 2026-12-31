@@ -65,6 +65,6 @@ Open http://localhost:3000. Create a `.env.local` file with the required keys fi
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | jim@gmail.com | Jim28016 |
+| Admin | mimi@gmail.com | Mim2027@ |
 
 **Customer / Technician:** Create your own account from the Sign Up page.
