@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import { ArrowRight, CheckCircle2, Wrench, X } from "lucide-react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
-import { X, Wrench, CheckCircle2, ArrowRight } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import type React from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -58,7 +59,7 @@ export default function RepairRequestModal({
     if (!isLoggedIn) {
       toast.info("Please sign in as a customer to request a repair.");
       const redirectTarget = encodeURIComponent(
-        pathname || `/services/${service._id}`
+        pathname || `/services/${service._id}`,
       );
       router.push(`/sign-in?callbackUrl=${redirectTarget}`);
       return;
@@ -74,7 +75,7 @@ export default function RepairRequestModal({
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -206,8 +207,8 @@ export default function RepairRequestModal({
                     Repair Request Sent!
                   </h4>
                   <p className="text-xs text-slate-400">
-                    Your booking is now in "requested" status. You can
-                    track it in My Bookings.
+                    Your booking is now in "requested" status. You can track it
+                    in My Bookings.
                   </p>
                 </div>
                 <div className="flex items-center justify-center gap-3 pt-2">

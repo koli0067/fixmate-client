@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect } from "react";
+import { AlertTriangle, Home, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { AlertTriangle, RotateCcw, Home } from "lucide-react";
+import React, { useEffect } from "react";
 
 type ErrorPageProps = {
   error: Error & { digest?: string };

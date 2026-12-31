@@ -1,12 +1,12 @@
 "use client";
 
+import { Eye, EyeOff, Wrench } from "lucide-react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { signIn, useSession } from "@/lib/auth-client";
 import { clearJwtToken, getValidToken } from "@/lib/jwt-token";
-import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
-import { toast } from "sonner";
-import { Wrench, Eye, EyeOff } from "lucide-react";
 
 function getSafeCallbackUrl(url: string | null) {
   if (!url) return null;
@@ -47,7 +47,7 @@ export default function SignInForm() {
         router.replace("/dashboard/customer");
       }
     },
-    [router, safeCallbackUrl]
+    [router, safeCallbackUrl],
   );
 
   // আগে থেকেই লগইন করা থাকলে ড্যাশবোর্ডে বা আগের পেজে পাঠাবে + টোকেন সিঙ্ক রাখবে
@@ -57,14 +57,10 @@ export default function SignInForm() {
     let active = true;
 
     const redirectExisting = async () => {
-      await getValidToken(
-        session.user.email || "",
-        session.user.name || ""
-      );
+      await getValidToken(session.user.email || "", session.user.name || "");
       if (!active || hasRedirectedRef.current) return;
 
-      const userRole =
-        (session.user as { role?: string })?.role || "customer";
+      const userRole = (session.user as { role?: string })?.role || "customer";
       navigateAfterAuth(userRole);
     };
 
@@ -106,7 +102,7 @@ export default function SignInForm() {
             setLoading(false);
             toast.error(ctx.error.message || "Invalid email or password.");
           },
-        }
+        },
       );
     } catch {
       setLoading(false);

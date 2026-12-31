@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { Suspense } from "react";
 import { Toaster } from "sonner";
 import SiteChrome from "@/components/shared/SiteChrome";
-import { Suspense } from "react";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -18,16 +18,22 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "FixMate | Smart Repair & Maintenance Services",
-  description: "Book reliable technicians for fast and transparent repair services.",
+  description:
+    "Book reliable technicians for fast and transparent repair services.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // <html
+    //   lang="en"
+    //   className={`${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
+    // >
     <html
-      lang="en"
-      className={`${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-sans">
+  lang="en"
+  suppressHydrationWarning
+  className={`${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
+>
+      <body suppressHydrationWarning className="min-h-full flex flex-col font-sans">
         <Toaster position="top-right" richColors />
         <Suspense fallback={null}>
           <SiteChrome>{children}</SiteChrome>

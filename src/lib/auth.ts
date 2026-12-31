@@ -1,7 +1,6 @@
-
+import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
-import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
 const uri = process.env.MONGODB_URL;
 
@@ -86,7 +85,7 @@ export const auth = betterAuth({
 
       update: {
         before: async (user) => {
-          if (Object.prototype.hasOwnProperty.call(user, "role")) {
+          if (Object.hasOwn(user, "role")) {
             const next = { ...user };
             delete next.role;
             return { data: next };

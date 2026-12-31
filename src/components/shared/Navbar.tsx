@@ -1,11 +1,18 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import {
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Settings,
+  Wrench,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useSession, signOut } from "@/lib/auth-client";
-import { Wrench, Menu, X, LayoutDashboard, LogOut, Settings } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { signOut, useSession } from "@/lib/auth-client";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -45,7 +52,10 @@ export default function Navbar() {
   // বাইরে ক্লিক করলে ড্রপডাউন বন্ধ করার জন্য
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setDropdownOpen(false);
       }
     };
@@ -212,7 +222,11 @@ export default function Navbar() {
               aria-label="Toggle Menu"
               className="text-slate-200 hover:text-teal-400 p-2 rounded-lg focus:outline-none"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
             </button>
           </div>
         </div>
@@ -258,7 +272,9 @@ export default function Navbar() {
                         {userRole}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400">{session.user.email}</p>
+                    <p className="text-xs text-slate-400">
+                      {session.user.email}
+                    </p>
                   </div>
                 </div>
 

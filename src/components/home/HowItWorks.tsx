@@ -1,4 +1,4 @@
-import { Search, Send, Wrench, CheckCircle2, ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Search, Send, Wrench } from "lucide-react";
 
 export default function HowItWorks() {
   const steps = [

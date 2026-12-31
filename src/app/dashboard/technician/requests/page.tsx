@@ -1,17 +1,18 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
 import {
   Calendar,
-  MapPin,
-  User,
-  Phone,
   CheckCircle2,
-  XCircle,
-  Wrench,
   ClipboardList,
+  MapPin,
+  Phone,
+  User,
+  Wrench,
   X,
+  XCircle,
 } from "lucide-react";
+import type React from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -111,7 +112,7 @@ export default function ManageRequestsPage() {
       const headers = await getAuthHeaders();
       const res = await fetch(
         `${baseUrl}/bookings/technician/${encodeURIComponent(technicianEmail)}`,
-        { cache: "no-store", headers }
+        { cache: "no-store", headers },
       );
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -130,7 +131,7 @@ export default function ManageRequestsPage() {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Could not load booking requests."
+          : "Could not load booking requests.",
       );
     } finally {
       setLoading(false);
@@ -144,7 +145,7 @@ export default function ManageRequestsPage() {
   const handleStatusUpdate = async (
     id: string,
     newStatus: BookingStatus,
-    finalAmount?: number
+    finalAmount?: number,
   ) => {
     setUpdatingId(id);
 
@@ -176,8 +177,8 @@ export default function ManageRequestsPage() {
                 status: newStatus,
                 ...(typeof finalAmount === "number" ? { finalAmount } : {}),
               }
-            : req
-        )
+            : req,
+        ),
       );
 
       toast.success(`Request marked as ${newStatus}.`);
@@ -186,7 +187,7 @@ export default function ManageRequestsPage() {
     } catch (error) {
       console.error("Status update error:", error);
       toast.error(
-        error instanceof Error ? error.message : "Failed to update status."
+        error instanceof Error ? error.message : "Failed to update status.",
       );
     } finally {
       setUpdatingId(null);
@@ -380,7 +381,7 @@ export default function ManageRequestsPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={`text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-lg border ${getStatusBadge(
-                        req.status
+                        req.status,
                       )}`}
                     >
                       {req.status}
@@ -458,9 +459,7 @@ export default function ManageRequestsPage() {
                     <th className="py-3.5 px-4">Preferred Date</th>
                     <th className="py-3.5 px-4">Amount</th>
                     <th className="py-3.5 px-4">Status</th>
-                    <th className="py-3.5 px-4 text-right">
-                      Action / Payment
-                    </th>
+                    <th className="py-3.5 px-4 text-right">Action / Payment</th>
                   </tr>
                 </thead>
 
@@ -525,7 +524,7 @@ export default function ManageRequestsPage() {
                         <td className="py-4 px-4 whitespace-nowrap">
                           <span
                             className={`inline-block text-xs font-semibold capitalize px-2.5 py-1 rounded-lg border ${getStatusBadge(
-                              req.status
+                              req.status,
                             )}`}
                           >
                             {req.status}

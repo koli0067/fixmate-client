@@ -1,15 +1,15 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import {
-  CheckCircle2,
   ArrowRight,
-  Receipt,
+  CheckCircle2,
   Loader2,
+  Receipt,
   XCircle,
 } from "lucide-react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -50,19 +50,19 @@ function SuccessContent() {
       try {
         const token = await getValidToken(
           session?.user?.email,
-          session?.user?.name
+          session?.user?.name,
         );
 
         const res = await fetch(
           `${baseUrl}/api/payments/verify?session_id=${encodeURIComponent(
-            sessionId
+            sessionId,
           )}`,
           {
             cache: "no-store",
             headers: {
               ...(token ? { Authorization: `Bearer ${token}` } : {}),
             },
-          }
+          },
         );
 
         const rawText = await res.text();
@@ -81,7 +81,7 @@ function SuccessContent() {
           data = rawText ? JSON.parse(rawText) : {};
         } catch {
           throw new Error(
-            `Server returned unexpected response (${res.status}). Check server URL or route.`
+            `Server returned unexpected response (${res.status}). Check server URL or route.`,
           );
         }
 
@@ -139,7 +139,9 @@ function SuccessContent() {
         <div className="bg-[#131b2e] border border-red-500/30 rounded-2xl max-w-md w-full p-8 text-center space-y-5">
           <XCircle className="w-12 h-12 text-red-400 mx-auto" />
           <div className="space-y-1.5">
-            <h1 className="text-xl font-bold text-white">Verification Failed</h1>
+            <h1 className="text-xl font-bold text-white">
+              Verification Failed
+            </h1>
             <p className="text-sm text-slate-400">{error}</p>
           </div>
           <Link

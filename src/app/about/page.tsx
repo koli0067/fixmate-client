@@ -1,17 +1,17 @@
-import Link from "next/link";
 import {
-  Wrench,
-  ShieldCheck,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  Lock,
   Search,
   Send,
-  CheckCircle2,
-  CreditCard,
-  UserCheck,
+  ShieldCheck,
   Sparkles,
-  ArrowRight,
-  Clock,
-  Lock,
+  UserCheck,
+  Wrench,
 } from "lucide-react";
+import Link from "next/link";
 
 export const metadata = {
   title: "How It Works & About | FixMate",

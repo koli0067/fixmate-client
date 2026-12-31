@@ -58,7 +58,7 @@ export default function AdminTransactionsPage() {
     } catch (error) {
       console.error(error);
       toast.error(
-        error instanceof Error ? error.message : "Could not load transactions."
+        error instanceof Error ? error.message : "Could not load transactions.",
       );
     } finally {
       setLoading(false);
@@ -71,7 +71,7 @@ export default function AdminTransactionsPage() {
 
   const totalRevenue = payments.reduce(
     (sum, item) => sum + Number(item.amount || 0),
-    0
+    0,
   );
 
   const formatDate = (dateStr?: string) => {

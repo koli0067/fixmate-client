@@ -1,12 +1,12 @@
 "use client";
 
+import { Eye, EyeOff, ShieldCheck, User, Wrench } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { signUp, useSession } from "@/lib/auth-client";
 import { clearJwtToken, getValidToken } from "@/lib/jwt-token";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { toast } from "sonner";
-import { Wrench, User, ShieldCheck, Eye, EyeOff } from "lucide-react";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -36,8 +36,10 @@ export default function SignUpPage() {
 
   const validatePassword = (pass: string) => {
     if (pass.length < 6) return "Password must be at least 6 characters long.";
-    if (!/[A-Z]/.test(pass)) return "Password must contain at least one uppercase letter.";
-    if (!/[a-z]/.test(pass)) return "Password must contain at least one lowercase letter.";
+    if (!/[A-Z]/.test(pass))
+      return "Password must contain at least one uppercase letter.";
+    if (!/[a-z]/.test(pass))
+      return "Password must contain at least one lowercase letter.";
     return "";
   };
 
@@ -86,7 +88,7 @@ export default function SignUpPage() {
             setLoading(false);
             toast.error(ctx.error.message || "Failed to create account.");
           },
-        }
+        },
       );
     } catch {
       setLoading(false);
@@ -106,13 +108,19 @@ export default function SignUpPage() {
               Fix<span className="text-teal-400">Mate</span>
             </span>
           </Link>
-          <h1 className="text-xl font-bold text-white mt-2">Create an Account</h1>
-          <p className="text-sm text-slate-400">Join FixMate as a customer or technician</p>
+          <h1 className="text-xl font-bold text-white mt-2">
+            Create an Account
+          </h1>
+          <p className="text-sm text-slate-400">
+            Join FixMate as a customer or technician
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">Full Name</label>
+            <label className="block text-sm font-medium text-slate-300 mb-1">
+              Full Name
+            </label>
             <input
               type="text"
               required
@@ -124,7 +132,9 @@ export default function SignUpPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">Email Address</label>
+            <label className="block text-sm font-medium text-slate-300 mb-1">
+              Email Address
+            </label>
             <input
               type="email"
               required
@@ -136,7 +146,9 @@ export default function SignUpPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">Password</label>
+            <label className="block text-sm font-medium text-slate-300 mb-1">
+              Password
+            </label>
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
@@ -155,11 +167,17 @@ export default function SignUpPage() {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-3 text-slate-400 hover:text-slate-200 transition"
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                {showPassword ? (
+                  <EyeOff className="w-4 h-4" />
+                ) : (
+                  <Eye className="w-4 h-4" />
+                )}
               </button>
             </div>
             {passwordError ? (
-              <p className="text-xs text-rose-400 mt-1.5 font-medium">{passwordError}</p>
+              <p className="text-xs text-rose-400 mt-1.5 font-medium">
+                {passwordError}
+              </p>
             ) : (
               <p className="text-xs text-slate-400 mt-1.5">
                 At least 6 characters, 1 uppercase & 1 lowercase letter.
@@ -168,7 +186,9 @@ export default function SignUpPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">I want to join as a</label>
+            <label className="block text-sm font-medium text-slate-300 mb-2">
+              I want to join as a
+            </label>
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
@@ -179,7 +199,9 @@ export default function SignUpPage() {
                     : "bg-[#0d1322] border-slate-800 hover:border-slate-700 text-slate-300"
                 }`}
               >
-                <User className={`w-5 h-5 ${role === "customer" ? "text-teal-400" : "text-slate-400"}`} />
+                <User
+                  className={`w-5 h-5 ${role === "customer" ? "text-teal-400" : "text-slate-400"}`}
+                />
                 <span className="text-sm font-semibold">Customer</span>
               </button>
 
@@ -192,7 +214,9 @@ export default function SignUpPage() {
                     : "bg-[#0d1322] border-slate-800 hover:border-slate-700 text-slate-300"
                 }`}
               >
-                <ShieldCheck className={`w-5 h-5 ${role === "technician" ? "text-teal-400" : "text-slate-400"}`} />
+                <ShieldCheck
+                  className={`w-5 h-5 ${role === "technician" ? "text-teal-400" : "text-slate-400"}`}
+                />
                 <span className="text-sm font-semibold">Technician</span>
               </button>
             </div>
@@ -209,7 +233,10 @@ export default function SignUpPage() {
 
         <p className="text-center text-sm text-slate-400 mt-6">
           Already have an account?{" "}
-          <Link href="/sign-in" className="text-teal-400 font-semibold hover:underline">
+          <Link
+            href="/sign-in"
+            className="text-teal-400 font-semibold hover:underline"
+          >
             Sign In
           </Link>
         </p>

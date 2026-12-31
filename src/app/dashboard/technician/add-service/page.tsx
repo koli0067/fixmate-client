@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import Link from "next/link";
 import {
-  PlusCircle,
-  CheckCircle2,
   ArrowLeft,
-  Upload,
+  CheckCircle2,
   Loader2,
+  PlusCircle,
+  Upload,
   X,
 } from "lucide-react";
+import Link from "next/link";
+import type React from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -63,7 +64,7 @@ export default function AddServicePage() {
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -119,12 +120,14 @@ export default function AddServicePage() {
       {
         method: "POST",
         body,
-      }
+      },
     );
 
     const data = await res.json();
     if (!res.ok || !data?.success || !data?.data?.url) {
-      throw new Error(data?.error?.message || "Failed to upload image to ImgBB");
+      throw new Error(
+        data?.error?.message || "Failed to upload image to ImgBB",
+      );
     }
 
     return data.data.url as string;
@@ -245,7 +248,8 @@ export default function AddServicePage() {
             </Link>
             <h1 className="text-2xl font-bold text-white">Add New Service</h1>
             <p className="text-sm text-slate-400 mt-1">
-              Create a repair service listing for customers to discover and book.
+              Create a repair service listing for customers to discover and
+              book.
             </p>
           </div>
 
@@ -485,8 +489,8 @@ export default function AddServicePage() {
               {uploadingImage
                 ? "Uploading Image..."
                 : submitting
-                ? "Submitting..."
-                : "Submit Service"}
+                  ? "Submitting..."
+                  : "Submit Service"}
             </button>
           </div>
         </form>

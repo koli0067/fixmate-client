@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
 import {
-  Receipt,
-  CheckCircle2,
   Calendar,
+  CheckCircle2,
   Loader2,
+  Receipt,
   RefreshCw,
 } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -63,20 +63,28 @@ export default function CustomerPaymentsPage() {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         };
 
-        let res = await fetch(`${baseUrl}/payments/customer/${encodedEmail}`, {
-          cache: "no-store",
-          headers,
-        });
+        // let res = await fetch(`${baseUrl}/payments/customer/${encodedEmail}`, {
+        //   cache: "no-store",
+        //   headers,
+        // });
 
-        if (res.status === 404) {
-          res = await fetch(
-            `${baseUrl}/api/payments/customer/${encodedEmail}`,
-            {
-              cache: "no-store",
-              headers,
-            }
-          );
-        }
+        // if (res.status === 404) {
+        //   res = await fetch(
+        //     `${baseUrl}/api/payments/customer/${encodedEmail}`,
+        //     {
+        //       cache: "no-store",
+        //       headers,
+        //     }
+        //   );
+        // }
+
+        const res = await fetch(
+          `${baseUrl}/api/payments/customer/${encodedEmail}`,
+          {
+            cache: "no-store",
+            headers,
+          },
+        );
 
         if (res.status === 404) {
           setPayments([]);
@@ -92,10 +100,10 @@ export default function CustomerPaymentsPage() {
         const list = Array.isArray(data)
           ? data
           : Array.isArray(data?.payments)
-          ? data.payments
-          : Array.isArray(data?.data)
-          ? data.data
-          : [];
+            ? data.payments
+            : Array.isArray(data?.data)
+              ? data.data
+              : [];
 
         setPayments(list);
       } catch (error) {
@@ -103,14 +111,14 @@ export default function CustomerPaymentsPage() {
         toast.error(
           error instanceof Error
             ? error.message
-            : "Could not load payment history."
+            : "Could not load payment history.",
         );
       } finally {
         setLoading(false);
         setRefreshing(false);
       }
     },
-    [customerEmail, customerName, isPending]
+    [customerEmail, customerName, isPending],
   );
 
   useEffect(() => {
@@ -119,7 +127,7 @@ export default function CustomerPaymentsPage() {
 
   const totalSpent = payments.reduce(
     (sum, item) => sum + (Number(item.amount) || 0),
-    0
+    0,
   );
 
   const formatPaidDate = (item: PaymentItem) => {
@@ -171,8 +179,8 @@ export default function CustomerPaymentsPage() {
           <Receipt className="w-8 h-8 text-slate-500 mx-auto" />
           <p className="text-slate-300 font-medium">No payments yet</p>
           <p className="text-xs text-slate-400">
-            Once you pay for a completed service booking, the receipt will appear
-            here.
+            Once you pay for a completed service booking, the receipt will
+            appear here.
           </p>
         </div>
       ) : (
@@ -195,8 +203,7 @@ export default function CustomerPaymentsPage() {
                   item.id ||
                   item.transactionId ||
                   `payment-${index}`;
-                const txDisplay =
-                  item.transactionId || item.sessionId || "N/A";
+                const txDisplay = item.transactionId || item.sessionId || "N/A";
                 const isPaid =
                   item.paymentStatus === "paid" ||
                   item.status === "paid" ||
@@ -204,10 +211,7 @@ export default function CustomerPaymentsPage() {
                   item.status === "completed";
 
                 return (
-                  <tr
-                    key={rowKey}
-                    className="hover:bg-[#0d1322]/60 transition"
-                  >
+                  <tr key={rowKey} className="hover:bg-[#0d1322]/60 transition">
                     <td className="py-4 px-5">
                       <p className="font-semibold text-white">
                         {item.serviceTitle || "Repair Service"}

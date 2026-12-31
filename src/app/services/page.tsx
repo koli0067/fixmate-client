@@ -3,8 +3,6 @@ import ServicesClient from "@/components/services/ServicesClient";
 // Search params and the live services fetch need a blocking render.
 export const instant = false;
 
-
-
 export type ServiceItem = {
   _id: string;
   title: string;
@@ -29,7 +27,9 @@ type ServicesPageProps = {
   }>;
 };
 
-export default async function ServicesPage({ searchParams }: ServicesPageProps) {
+export default async function ServicesPage({
+  searchParams,
+}: ServicesPageProps) {
   const params = await searchParams;
 
   const query = new URLSearchParams();

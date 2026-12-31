@@ -1,21 +1,20 @@
-
 "use client";
 
-import { useRouter } from "next/navigation";
 import {
-  Smartphone,
+  ArrowRight,
+  Award,
+  CheckCircle2,
   Laptop,
-  Snowflake,
   Refrigerator,
+  ShieldCheck,
+  Smartphone,
+  Snowflake,
   Tv,
+  Users,
   WashingMachine,
   Zap,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  Users,
-  Award,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function CategoriesSection() {
   const router = useRouter();

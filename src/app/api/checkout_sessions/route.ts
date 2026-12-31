@@ -92,20 +92,17 @@
 //   }
 // }
 
-
-
-
-import { NextResponse } from "next/server";
 import { headers } from "next/headers";
-import { stripe } from "@/lib/stripe";
+import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { stripe } from "@/lib/stripe";
 
 export async function POST(req: Request) {
   try {
     if (!stripe || !process.env.STRIPE_SECRET_KEY) {
       return NextResponse.json(
         { error: "Stripe is not configured on the server" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -115,17 +112,17 @@ export async function POST(req: Request) {
     if (!session?.user) {
       return NextResponse.json(
         { error: "Unauthorized: valid session required" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     const userRole = String(
-      (session.user as { role?: string }).role || "customer"
+      (session.user as { role?: string }).role || "customer",
     ).toLowerCase();
     if (userRole !== "customer") {
       return NextResponse.json(
         { error: "Forbidden: only customers can initiate checkout" },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
@@ -138,21 +135,21 @@ export async function POST(req: Request) {
     const bookingId = String(body?.bookingId || "").trim();
     const serviceTitle = String(body?.serviceTitle || "").trim();
     const customerEmail = String(
-      session.user.email || body?.customerEmail || ""
+      session.user.email || body?.customerEmail || "",
     ).trim();
     const amountDollars = Number(body?.amount);
 
     if (!bookingId) {
       return NextResponse.json(
         { error: "Booking ID is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (!Number.isFinite(amountDollars) || amountDollars <= 0) {
       return NextResponse.json(
         { error: "Valid positive amount is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 

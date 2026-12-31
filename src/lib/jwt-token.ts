@@ -1,4 +1,3 @@
-
 const baseUrl =
   process.env.NEXT_PUBLIC_SERVER_BASE_URL || "http://localhost:5000";
 
@@ -13,7 +12,7 @@ function decodeJwtEmail(token: string): string | null {
 
 export async function getValidToken(
   email?: string | null,
-  name?: string | null
+  name?: string | null,
 ): Promise<string | null> {
   if (typeof window === "undefined" || !email) return null;
 

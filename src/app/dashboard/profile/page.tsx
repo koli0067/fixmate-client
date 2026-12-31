@@ -1,17 +1,18 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
 import {
-  User,
-  Mail,
-  Phone,
-  MapPin,
   FileText,
+  Loader2,
+  Mail,
+  MapPin,
+  Phone,
   Save,
   ShieldCheck,
   Upload,
-  Loader2,
+  User,
 } from "lucide-react";
+import type React from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { authClient, useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -75,7 +76,7 @@ export default function SharedProfilePage() {
       const headers = await getAuthHeaders();
       const res = await fetch(
         `${baseUrl}/users/${encodeURIComponent(sessionEmail)}`,
-        { cache: "no-store", headers }
+        { cache: "no-store", headers },
       );
 
       if (res.ok) {
@@ -118,7 +119,7 @@ export default function SharedProfilePage() {
   }, [loadProfile]);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -148,7 +149,7 @@ export default function SharedProfilePage() {
         {
           method: "POST",
           body,
-        }
+        },
       );
 
       const data = await res.json();
@@ -163,7 +164,7 @@ export default function SharedProfilePage() {
     } catch (error) {
       console.error("ImgBB upload error:", error);
       toast.error(
-        error instanceof Error ? error.message : "Could not upload photo."
+        error instanceof Error ? error.message : "Could not upload photo.",
       );
     } finally {
       setUploadingPhoto(false);
@@ -199,7 +200,7 @@ export default function SharedProfilePage() {
           method: "PATCH",
           headers,
           body: JSON.stringify(payload),
-        }
+        },
       );
 
       if (!res.ok) {
@@ -236,14 +237,14 @@ export default function SharedProfilePage() {
             image: cleanImage,
             email: sessionEmail,
           },
-        })
+        }),
       );
 
       toast.success("Profile updated successfully!");
     } catch (error) {
       console.error("Update profile error:", error);
       toast.error(
-        error instanceof Error ? error.message : "Could not update profile."
+        error instanceof Error ? error.message : "Could not update profile.",
       );
     } finally {
       setSaving(false);

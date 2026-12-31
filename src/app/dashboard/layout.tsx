@@ -1,25 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  Bell,
+  CreditCard,
+  Home,
+  LayoutDashboard,
+  LogOut,
+  Mail,
+  Menu,
+  Search,
+  Settings,
+  ShoppingBag,
+  Wrench,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useSession, signOut } from "@/lib/auth-client";
-import { clearJwtToken, getValidToken } from "@/lib/jwt-token";
-import {
-  Wrench,
-  LayoutDashboard,
-  ShoppingBag,
-  CreditCard,
-  Settings,
-  LogOut,
-  Menu,
-  X,
-  Home,
-  Search,
-  Bell,
-  Mail,
-} from "lucide-react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { signOut, useSession } from "@/lib/auth-client";
+import { clearJwtToken, getValidToken } from "@/lib/jwt-token";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SERVER_BASE_URL || "http://localhost:5000";
@@ -64,7 +64,7 @@ export default function DashboardLayout({
             headers: {
               ...(token ? { Authorization: `Bearer ${token}` } : {}),
             },
-          }
+          },
         );
 
         if (!res.ok || !active) return;
@@ -137,13 +137,13 @@ export default function DashboardLayout({
     void getValidToken(userEmail, displayName || userName);
   }, [isPending, userEmail, displayName, userName]);
 
-  if (isPending || !session) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#090d16] text-slate-300">
-        Loading dashboard...
-      </div>
-    );
-  }
+  // if (isPending || !session) {
+  //   return (
+  //     <div className="flex min-h-screen items-center justify-center bg-[#090d16] text-slate-300">
+  //       Loading dashboard...
+  //     </div>
+  //   );
+  // }
 
   const handleSignOut = async () => {
     clearJwtToken();
@@ -165,31 +165,74 @@ export default function DashboardLayout({
     if (userRole === "admin") {
       return [
         { name: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
-        { name: "Manage Users", href: "/dashboard/admin/users", icon: ShoppingBag },
-        { name: "Service Approval", href: "/dashboard/admin/services", icon: Wrench },
-        { name: "All Bookings", href: "/dashboard/admin/bookings", icon: ShoppingBag },
-        { name: "Transactions", href: "/dashboard/admin/transactions", icon: CreditCard },
+        {
+          name: "Manage Users",
+          href: "/dashboard/admin/users",
+          icon: ShoppingBag,
+        },
+        {
+          name: "Service Approval",
+          href: "/dashboard/admin/services",
+          icon: Wrench,
+        },
+        {
+          name: "All Bookings",
+          href: "/dashboard/admin/bookings",
+          icon: ShoppingBag,
+        },
+        {
+          name: "Transactions",
+          href: "/dashboard/admin/transactions",
+          icon: CreditCard,
+        },
       ];
     } else if (userRole === "technician") {
       return [
-        { name: "Overview", href: "/dashboard/technician", icon: LayoutDashboard },
-        { name: "Add Service", href: "/dashboard/technician/add-service", icon: Wrench },
-        { name: "My Services", href: "/dashboard/technician/my-services", icon: ShoppingBag },
-        { name: "Manage Requests", href: "/dashboard/technician/requests", icon: ShoppingBag },
+        {
+          name: "Overview",
+          href: "/dashboard/technician",
+          icon: LayoutDashboard,
+        },
+        {
+          name: "Add Service",
+          href: "/dashboard/technician/add-service",
+          icon: Wrench,
+        },
+        {
+          name: "My Services",
+          href: "/dashboard/technician/my-services",
+          icon: ShoppingBag,
+        },
+        {
+          name: "Manage Requests",
+          href: "/dashboard/technician/requests",
+          icon: ShoppingBag,
+        },
       ];
     } else {
       return [
-        { name: "Overview", href: "/dashboard/customer", icon: LayoutDashboard },
-        { name: "My Bookings", href: "/dashboard/customer/bookings", icon: ShoppingBag },
-        { name: "Payment History", href: "/dashboard/customer/payments", icon: CreditCard },
+        {
+          name: "Overview",
+          href: "/dashboard/customer",
+          icon: LayoutDashboard,
+        },
+        {
+          name: "My Bookings",
+          href: "/dashboard/customer/bookings",
+          icon: ShoppingBag,
+        },
+        {
+          name: "Payment History",
+          href: "/dashboard/customer/payments",
+          icon: CreditCard,
+        },
       ];
     }
   };
 
   const links = getSidebarLinks();
   const resolvedName = displayName || userName || "User";
-  const resolvedImage =
-    displayImage || session?.user?.image || FALLBACK_AVATAR;
+  const resolvedImage = displayImage || session?.user?.image || FALLBACK_AVATAR;
 
   return (
     <div className="min-h-screen bg-[#090d16] text-slate-100 flex">
@@ -341,8 +384,18 @@ export default function DashboardLayout({
             </div>
           </div>
         </header>
+        <main className="flex-1 p-6 sm:p-8 overflow-y-auto relative">
+          {(isPending || !session) && (
+            <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#090d16] text-slate-300">
+              Loading dashboard...
+            </div>
+          )}
+          <div className={isPending || !session ? "invisible" : ""}>
+            {children}
+          </div>
+        </main>
 
-        <main className="flex-1 p-6 sm:p-8 overflow-y-auto">{children}</main>
+        {/* <main className="flex-1 p-6 sm:p-8 overflow-y-auto">{children}</main> */}
       </div>
     </div>
   );

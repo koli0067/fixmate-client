@@ -1,10 +1,9 @@
-
 "use client";
 
-import { useState, useEffect } from "react";
+import { RotateCcw, Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Search, RotateCcw } from "lucide-react";
+import { useEffect, useState } from "react";
 import type { ServiceItem } from "@/app/services/page";
 
 const CATEGORIES = [

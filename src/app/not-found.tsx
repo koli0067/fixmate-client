@@ -1,5 +1,5 @@
+import { Hammer, Home, Wrench } from "lucide-react";
 import Link from "next/link";
-import { Wrench, Hammer, Home } from "lucide-react";
 
 export default function NotFound() {
   return (

@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import {
   Calendar,
+  CheckCircle2,
   CreditCard,
   Search,
   User,
   XCircle,
-  CheckCircle2,
 } from "lucide-react";
+import Link from "next/link";
+import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -55,10 +55,18 @@ const baseUrl =
   process.env.NEXT_PUBLIC_SERVER_URL ||
   "http://localhost:5000";
 
+const FALLBACK_SERVICE_IMAGE =
+  "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400";
+
 export default function CustomerBookingsPage() {
   const { data: session, isPending } = useSession();
-  const customerEmail = session?.user?.email ?? "";
-  const customerName = session?.user?.name ?? "";
+  const user = session?.user as
+    | { name?: string | null; email?: string | null; role?: string | null }
+    | undefined;
+
+  const customerEmail = user?.email ?? "";
+  const customerName = user?.name ?? "";
+  const userRole = (user?.role || "").toLowerCase();
 
   const [bookings, setBookings] = useState<CustomerBooking[]>([]);
   const [loading, setLoading] = useState(true);
@@ -76,10 +84,10 @@ export default function CustomerBookingsPage() {
   }, [customerEmail, customerName]);
 
   const loadMyBookings = useCallback(async () => {
-    if (!customerEmail) {
-      if (!isPending) {
-        setLoading(false);
-      }
+    if (isPending) return;
+
+    if (!customerEmail || userRole !== "customer") {
+      setLoading(false);
       return;
     }
 
@@ -88,7 +96,7 @@ export default function CustomerBookingsPage() {
       const headers = await getAuthHeaders();
       const res = await fetch(
         `${baseUrl}/bookings/customer/${encodeURIComponent(customerEmail)}`,
-        { cache: "no-store", headers }
+        { cache: "no-store", headers },
       );
       if (res.ok) {
         const data = await res.json();
@@ -103,7 +111,7 @@ export default function CustomerBookingsPage() {
     } finally {
       setLoading(false);
     }
-  }, [customerEmail, getAuthHeaders, isPending]);
+  }, [customerEmail, getAuthHeaders, isPending, userRole]);
 
   useEffect(() => {
     loadMyBookings();
@@ -121,8 +129,8 @@ export default function CustomerBookingsPage() {
       if (res.ok) {
         setBookings((prev) =>
           prev.map((item) =>
-            item._id === bookingId ? { ...item, status: "cancelled" } : item
-          )
+            item._id === bookingId ? { ...item, status: "cancelled" } : item,
+          ),
         );
         toast.success("Booking request cancelled.");
       } else {
@@ -151,7 +159,7 @@ export default function CustomerBookingsPage() {
             customerEmail,
             customerName,
           }),
-        }
+        },
       );
 
       const data = await res.json().catch(() => ({}));
@@ -161,7 +169,7 @@ export default function CustomerBookingsPage() {
         toast.error(
           data.message ||
             data.error ||
-            "Stripe checkout session could not be started for this booking."
+            "Stripe checkout session could not be started for this booking.",
         );
       }
     } catch (error) {
@@ -227,15 +235,12 @@ export default function CustomerBookingsPage() {
 
         {canCancel && (
           <AlertDialog>
-            <AlertDialogTrigger>
-              <button
-                type="button"
-                disabled={cancellingId === booking._id}
-                className="inline-flex items-center gap-1 text-xs font-medium text-rose-400 hover:text-rose-300 disabled:opacity-60 px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 transition cursor-pointer"
-              >
-                <XCircle className="w-3.5 h-3.5" />
-                {cancellingId === booking._id ? "Cancelling..." : "Cancel"}
-              </button>
+            <AlertDialogTrigger
+              disabled={cancellingId === booking._id}
+              className="inline-flex items-center gap-1 text-xs font-medium text-rose-400 hover:text-rose-300 disabled:opacity-60 px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 transition cursor-pointer"
+            >
+              <XCircle className="w-3.5 h-3.5" />
+              {cancellingId === booking._id ? "Cancelling..." : "Cancel"}
             </AlertDialogTrigger>
 
             <AlertDialogContent className="bg-[#131b2e] border-slate-800 text-slate-100">
@@ -302,8 +307,8 @@ export default function CustomerBookingsPage() {
             No repair bookings found yet.
           </p>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
-            Explore approved device and home appliance repair services and send a
-            repair request to get started.
+            Explore approved device and home appliance repair services and send
+            a repair request to get started.
           </p>
           <Link
             href="/services"
@@ -331,11 +336,13 @@ export default function CustomerBookingsPage() {
                 >
                   <div className="flex items-start gap-3">
                     <img
-                      src={
-                        booking.serviceImage ||
-                        "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400"
-                      }
+                      src={booking.serviceImage || FALLBACK_SERVICE_IMAGE}
                       alt={booking.serviceTitle}
+                      onError={(e) => {
+                        if (e.currentTarget.src !== FALLBACK_SERVICE_IMAGE) {
+                          e.currentTarget.src = FALLBACK_SERVICE_IMAGE;
+                        }
+                      }}
                       className="w-14 h-14 rounded-xl object-cover border border-slate-800 shrink-0"
                     />
                     <div className="min-w-0 flex-1">
@@ -345,7 +352,7 @@ export default function CustomerBookingsPage() {
                         </p>
                         <span
                           className={`inline-block text-xs font-semibold capitalize px-2.5 py-0.5 rounded-lg border shrink-0 ${getStatusBadge(
-                            booking.status
+                            booking.status,
                           )}`}
                         >
                           {booking.status}
@@ -419,11 +426,15 @@ export default function CustomerBookingsPage() {
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-3 min-w-[210px]">
                             <img
-                              src={
-                                booking.serviceImage ||
-                                "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400"
-                              }
+                              src={booking.serviceImage || FALLBACK_SERVICE_IMAGE}
                               alt={booking.serviceTitle}
+                              onError={(e) => {
+                                if (
+                                  e.currentTarget.src !== FALLBACK_SERVICE_IMAGE
+                                ) {
+                                  e.currentTarget.src = FALLBACK_SERVICE_IMAGE;
+                                }
+                              }}
                               className="w-12 h-12 rounded-xl object-cover border border-slate-800 shrink-0"
                             />
                             <div>
@@ -466,7 +477,7 @@ export default function CustomerBookingsPage() {
                         <td className="py-4 px-4 whitespace-nowrap">
                           <span
                             className={`inline-block text-xs font-semibold capitalize px-2.5 py-1 rounded-lg border ${getStatusBadge(
-                              booking.status
+                              booking.status,
                             )}`}
                           >
                             {booking.status}

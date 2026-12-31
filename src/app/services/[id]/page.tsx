@@ -1,14 +1,10 @@
+import { Suspense } from "react";
+import { ArrowLeft, Clock, Home, MapPin, ShieldCheck, Tag } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  MapPin,
-  Clock,
-  Tag,
-  Home,
-  ShieldCheck,
-} from "lucide-react";
 import RepairRequestModal from "@/components/services/RepairRequestModal";
+
+export const instant = false;
 
 export type ServiceDetail = {
   _id: string;
@@ -30,18 +26,26 @@ export type ServiceDetail = {
   isAvailable?: boolean;
 };
 
+const FALLBACK_SERVICE_IMAGE =
+  "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800";
+
 async function getServiceById(id: string): Promise<ServiceDetail | null> {
   const baseUrl =
     process.env.NEXT_PUBLIC_SERVER_BASE_URL || "http://localhost:5000";
-  const res = await fetch(`${baseUrl}/services/${id}`, {
-    cache: "no-store",
-  });
 
-  if (!res.ok) return null;
-  return res.json();
+  try {
+    const res = await fetch(`${baseUrl}/services/${id}`, {
+      next: { revalidate: 0 },
+    });
+
+    if (!res.ok) return null;
+    return res.json();
+  } catch {
+    return null;
+  }
 }
 
-export default async function ServiceDetailsPage({
+async function ServiceDetailsContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -85,14 +89,10 @@ export default async function ServiceDetailsPage({
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          {/* বাম কলাম: সার্ভিসের ছবি, টাইটেল, ডেসক্রিপশন ও মূল তথ্য */}
           <div className="lg:col-span-2 bg-[#131b2e] border border-slate-800/80 rounded-2xl overflow-hidden">
             <div className="bg-[#0d1322] border-b border-slate-800/80">
               <img
-                src={
-                  service.image ||
-                  "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800"
-                }
+                src={service.image || FALLBACK_SERVICE_IMAGE}
                 alt={service.title}
                 className="w-full h-72 sm:h-96 object-cover"
               />
@@ -153,7 +153,6 @@ export default async function ServiceDetailsPage({
             </div>
           </div>
 
-          {/* ডান কলাম: Starting Price কার্ড ও Technician Summary কার্ড */}
           <div className="space-y-5">
             <div className="bg-[#131b2e] border border-slate-800/80 rounded-2xl p-6 space-y-4">
               <div className="space-y-1">
@@ -223,5 +222,23 @@ export default async function ServiceDetailsPage({
         </div>
       </div>
     </section>
+  );
+}
+
+export default function ServiceDetailsPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <section className="min-h-screen bg-[#090d16] text-slate-300 flex items-center justify-center">
+          Loading service details...
+        </section>
+      }
+    >
+      <ServiceDetailsContent params={params} />
+    </Suspense>
   );
 }

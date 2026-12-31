@@ -1,20 +1,12 @@
-
+import { Mail, MapPin, Phone, Wrench } from "lucide-react";
 import Link from "next/link";
-import {
-  Wrench,
-  Mail,
-  Phone,
-  MapPin,
-} from "lucide-react";
 
 export default function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-300 border-t border-slate-800 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-
         {/* ফুটারের মূল গ্রিড সেকশন */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-
           {/* ১. লোগো ও ট্যাগলাইন */}
           <div className="lg:col-span-2 space-y-5">
             <Link href="/" className="items-center gap-2.5 group inline-flex">
@@ -27,7 +19,9 @@ export default function Footer() {
             </Link>
 
             <p className="text-slate-400 text-sm max-w-sm leading-relaxed">
-              Your trusted platform for fast, reliable, and verified home appliance and smart device repairs. Book expert local technicians anytime, anywhere.
+              Your trusted platform for fast, reliable, and verified home
+              appliance and smart device repairs. Book expert local technicians
+              anytime, anywhere.
             </p>
 
             {/* সোশ্যাল লিংকস (SVG আইকনসহ) */}
@@ -88,22 +82,33 @@ export default function Footer() {
 
           {/* ২. কুইক লিংকস */}
           <div className="space-y-4">
-            <h4 className="text-white font-bold text-sm tracking-wider uppercase">Quick Links</h4>
+            <h4 className="text-white font-bold text-sm tracking-wider uppercase">
+              Quick Links
+            </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-teal-400 transition flex items-center gap-1.5">
+                <Link
+                  href="/"
+                  className="hover:text-teal-400 transition flex items-center gap-1.5"
+                >
                   <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-teal-400 transition flex items-center gap-1.5">
+                <Link
+                  href="/services"
+                  className="hover:text-teal-400 transition flex items-center gap-1.5"
+                >
                   <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
                   Services
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-teal-400 transition flex items-center gap-1.5">
+                <Link
+                  href="/about"
+                  className="hover:text-teal-400 transition flex items-center gap-1.5"
+                >
                   <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
                   How It Works / About
                 </Link>
@@ -113,10 +118,15 @@ export default function Footer() {
 
           {/* ৩. পপুলার ক্যাটাগরিজ */}
           <div className="space-y-4">
-            <h4 className="text-white font-bold text-sm tracking-wider uppercase">Popular Categories</h4>
+            <h4 className="text-white font-bold text-sm tracking-wider uppercase">
+              Popular Categories
+            </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/services?category=Smartphone" className="hover:text-teal-400 transition">
+                <Link
+                  href="/services?category=Smartphone"
+                  className="hover:text-teal-400 transition"
+                >
                   Smartphone Repair
                 </Link>
               </li>
@@ -129,12 +139,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services?category=AC" className="hover:text-teal-400 transition">
+                <Link
+                  href="/services?category=AC"
+                  className="hover:text-teal-400 transition"
+                >
                   AC Servicing
                 </Link>
               </li>
               <li>
-                <Link href="/services?category=Refrigerator" className="hover:text-teal-400 transition">
+                <Link
+                  href="/services?category=Refrigerator"
+                  className="hover:text-teal-400 transition"
+                >
                   Refrigerator Fix
                 </Link>
               </li>
@@ -143,7 +159,9 @@ export default function Footer() {
 
           {/* ৪. কন্টাক্ট ইনফো */}
           <div className="space-y-4">
-            <h4 className="text-white font-bold text-sm tracking-wider uppercase">Contact Info</h4>
+            <h4 className="text-white font-bold text-sm tracking-wider uppercase">
+              Contact Info
+            </h4>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3 text-slate-400">
                 <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-1" />
@@ -159,18 +177,26 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-
         </div>
 
         {/* ফুটারের নিচের কপিরাইট অংশ */}
         <div className="border-t border-slate-900 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© 2026 FixMate. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/privacy-policy" className="hover:text-slate-300 transition">Privacy Policy</Link>
-            <Link href="/terms-of-service" className="hover:text-slate-300 transition">Terms of Service</Link>
+            <Link
+              href="/privacy-policy"
+              className="hover:text-slate-300 transition"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms-of-service"
+              className="hover:text-slate-300 transition"
+            >
+              Terms of Service
+            </Link>
           </div>
         </div>
-
       </div>
     </footer>
   );

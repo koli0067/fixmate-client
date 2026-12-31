@@ -1,7 +1,7 @@
 "use client";
 
+import { Search, Shield, User as UserIcon } from "lucide-react";
 import React, { useCallback, useEffect, useState } from "react";
-import { Shield, User as UserIcon, Search } from "lucide-react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -65,7 +65,7 @@ export default function ManageUsersPage() {
     } catch (error) {
       console.error(error);
       toast.error(
-        error instanceof Error ? error.message : "Could not load users."
+        error instanceof Error ? error.message : "Could not load users.",
       );
     } finally {
       setLoading(false);
@@ -78,7 +78,7 @@ export default function ManageUsersPage() {
 
   const handleRoleChange = async (
     user: AdminUser,
-    newRole: "customer" | "technician" | "admin"
+    newRole: "customer" | "technician" | "admin",
   ) => {
     const isSelf = user.email?.toLowerCase() === currentAdminEmail;
     if (isSelf) {
@@ -106,8 +106,8 @@ export default function ManageUsersPage() {
 
       setUsers((prev) =>
         prev.map((item) =>
-          item._id === user._id ? { ...item, role: newRole } : item
-        )
+          item._id === user._id ? { ...item, role: newRole } : item,
+        ),
       );
       toast.success(`Role updated to ${newRole}.`);
     } catch (error) {
@@ -145,7 +145,8 @@ export default function ManageUsersPage() {
         <div>
           <h1 className="text-2xl font-bold text-white">Manage Users</h1>
           <p className="text-sm text-slate-400 mt-1">
-            View registered users and assign roles (Customer, Technician, Admin).
+            View registered users and assign roles (Customer, Technician,
+            Admin).
           </p>
         </div>
 
@@ -180,8 +181,7 @@ export default function ManageUsersPage() {
             </thead>
             <tbody className="divide-y divide-slate-800/70 text-sm">
               {filteredUsers.map((user) => {
-                const isSelf =
-                  user.email?.toLowerCase() === currentAdminEmail;
+                const isSelf = user.email?.toLowerCase() === currentAdminEmail;
                 const currentRole = (user.role || "customer") as
                   | "customer"
                   | "technician"
@@ -229,7 +229,10 @@ export default function ManageUsersPage() {
                         onChange={(e) =>
                           handleRoleChange(
                             user,
-                            e.target.value as "customer" | "technician" | "admin"
+                            e.target.value as
+                              | "customer"
+                              | "technician"
+                              | "admin",
                           )
                         }
                         className="bg-[#090d16] border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:border-teal-500"

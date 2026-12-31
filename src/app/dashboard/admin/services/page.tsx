@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useEffect, useState, useCallback, useMemo } from "react";
 import {
   CheckCircle2,
-  XCircle,
   Clock,
-  Loader2,
   Filter,
+  Loader2,
   Wrench,
+  XCircle,
 } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -96,13 +96,14 @@ export default function AdminServicesPage() {
 
       const sorted = [...list].sort(
         (a, b) =>
-          getStatusPriority(a.approvalStatus) - getStatusPriority(b.approvalStatus)
+          getStatusPriority(a.approvalStatus) -
+          getStatusPriority(b.approvalStatus),
       );
       setAllServices(sorted);
     } catch (error) {
       console.error("Admin services error:", error);
       toast.error(
-        error instanceof Error ? error.message : "Could not load services"
+        error instanceof Error ? error.message : "Could not load services",
       );
     } finally {
       setLoading(false);
@@ -115,7 +116,7 @@ export default function AdminServicesPage() {
 
   const handleApprovalChange = async (
     id: string,
-    newStatus: "approved" | "rejected"
+    newStatus: "approved" | "rejected",
   ) => {
     setUpdatingId(id);
     try {
@@ -133,26 +134,26 @@ export default function AdminServicesPage() {
 
       setAllServices((prev) => {
         const updated = prev.map((item) =>
-          item._id === id ? { ...item, approvalStatus: newStatus } : item
+          item._id === id ? { ...item, approvalStatus: newStatus } : item,
         );
         return [...updated].sort(
           (a, b) =>
             getStatusPriority(a.approvalStatus) -
-            getStatusPriority(b.approvalStatus)
+            getStatusPriority(b.approvalStatus),
         );
       });
 
       toast.success(
         newStatus === "approved"
           ? "Service approved and now live!"
-          : "Service has been rejected"
+          : "Service has been rejected",
       );
     } catch (error) {
       console.error("Approval update error:", error);
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to update approval status"
+          : "Failed to update approval status",
       );
     } finally {
       setUpdatingId(null);
@@ -161,7 +162,7 @@ export default function AdminServicesPage() {
 
   const pendingCount = useMemo(
     () => allServices.filter((s) => s.approvalStatus === "pending").length,
-    [allServices]
+    [allServices],
   );
 
   const visibleServices = useMemo(() => {
@@ -178,8 +179,8 @@ export default function AdminServicesPage() {
             Service Approval
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Review technician services and approve or reject listings before they
-            go public.
+            Review technician services and approve or reject listings before
+            they go public.
           </p>
         </div>
 
@@ -207,7 +208,9 @@ export default function AdminServicesPage() {
       ) : visibleServices.length === 0 ? (
         <div className="bg-[#131b2e] border border-slate-800/80 rounded-2xl p-12 text-center space-y-2">
           <Wrench className="w-8 h-8 text-slate-500 mx-auto" />
-          <p className="text-base font-semibold text-white">No services found</p>
+          <p className="text-base font-semibold text-white">
+            No services found
+          </p>
           <p className="text-xs text-slate-400">
             No technician services match the selected filter.
           </p>
@@ -274,7 +277,7 @@ export default function AdminServicesPage() {
                     <td className="py-4 px-4">
                       <span
                         className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-lg border capitalize ${getApprovalBadge(
-                          service.approvalStatus
+                          service.approvalStatus,
                         )}`}
                       >
                         {service.approvalStatus === "pending" && (

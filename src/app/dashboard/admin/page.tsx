@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import { ArrowUpRight, Clock, Users, Wrench } from "lucide-react";
 import Link from "next/link";
-import { Users, Wrench, Clock, ArrowUpRight } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -24,7 +24,9 @@ export default function AdminOverviewPage() {
   const { data: session, isPending } = useSession();
   const adminEmail = session?.user?.email ?? "";
   const adminName = session?.user?.name ?? "";
-  const userRole = ((session?.user as { role?: string })?.role ?? "").toLowerCase();
+  const userRole = (
+    (session?.user as { role?: string })?.role ?? ""
+  ).toLowerCase();
 
   const [loading, setLoading] = useState(true);
   const [totalUsers, setTotalUsers] = useState(0);
@@ -74,7 +76,7 @@ export default function AdminOverviewPage() {
         setTotalUsers(usersList.length);
         setTotalTechnicians(
           usersList.filter((u) => (u.role || "").toLowerCase() === "technician")
-            .length
+            .length,
         );
       }
 
@@ -83,8 +85,8 @@ export default function AdminOverviewPage() {
         const servicesList = Array.isArray(servicesData) ? servicesData : [];
         setPendingServices(
           servicesList.filter(
-            (s) => (s.approvalStatus || "").toLowerCase() === "pending"
-          ).length
+            (s) => (s.approvalStatus || "").toLowerCase() === "pending",
+          ).length,
         );
       }
 
@@ -132,7 +134,8 @@ export default function AdminOverviewPage() {
       <div className="border-b border-slate-800/80 pb-4">
         <h1 className="text-2xl font-bold text-white">Admin Overview</h1>
         <p className="text-sm text-slate-400 mt-1">
-          Platform summary for users, technicians, and pending service approvals.
+          Platform summary for users, technicians, and pending service
+          approvals.
         </p>
       </div>
 

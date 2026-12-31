@@ -1,17 +1,17 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import {
+  ArrowRight,
   Briefcase,
+  Calendar,
   CheckCircle2,
   ClipboardList,
   DollarSign,
   Plus,
-  ArrowRight,
-  Calendar,
   User,
 } from "lucide-react";
+import Link from "next/link";
+import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
@@ -52,7 +52,7 @@ const baseUrl =
 function isServiceApproved(service: TechnicianService): boolean {
   if (service.isApproved === true) return true;
   const approval = String(
-    service.approvalStatus || service.status || ""
+    service.approvalStatus || service.status || "",
   ).toLowerCase();
   return approval === "approved";
 }
@@ -66,74 +66,76 @@ export default function TechnicianOverviewPage() {
   const [requests, setRequests] = useState<BookingRequest[]>([]);
   const [loading, setLoading] = useState(true);
 
-const userRole = ((session?.user as { role?: string })?.role ?? "").toLowerCase();
+  const userRole = (
+    (session?.user as { role?: string })?.role ?? ""
+  ).toLowerCase();
 
-const loadOverviewData = useCallback(async () => {
-  if (isPending) return;
+  const loadOverviewData = useCallback(async () => {
+    if (isPending) return;
 
-  if (!technicianEmail || userRole !== "technician") {
-    setLoading(false);
-    return;
-  }
-
-  setLoading(true);
-  try {
-    const token = await getValidToken(technicianEmail, technicianName);
-    if (!token) {
+    if (!technicianEmail || userRole !== "technician") {
       setLoading(false);
       return;
     }
 
-    const headers: HeadersInit = {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    };
+    setLoading(true);
+    try {
+      const token = await getValidToken(technicianEmail, technicianName);
+      if (!token) {
+        setLoading(false);
+        return;
+      }
 
-    const encodedEmail = encodeURIComponent(technicianEmail);
-    const [servicesRes, bookingsRes] = await Promise.all([
-      fetch(`${baseUrl}/services/technician/${encodedEmail}`, {
-        cache: "no-store",
-        headers,
-      }),
-      fetch(`${baseUrl}/bookings/technician/${encodedEmail}`, {
-        cache: "no-store",
-        headers,
-      }),
-    ]);
+      const headers: HeadersInit = {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      };
 
-    if (
-      servicesRes.status === 401 ||
-      servicesRes.status === 403 ||
-      bookingsRes.status === 401 ||
-      bookingsRes.status === 403
-    ) {
-      return;
+      const encodedEmail = encodeURIComponent(technicianEmail);
+      const [servicesRes, bookingsRes] = await Promise.all([
+        fetch(`${baseUrl}/services/technician/${encodedEmail}`, {
+          cache: "no-store",
+          headers,
+        }),
+        fetch(`${baseUrl}/bookings/technician/${encodedEmail}`, {
+          cache: "no-store",
+          headers,
+        }),
+      ]);
+
+      if (
+        servicesRes.status === 401 ||
+        servicesRes.status === 403 ||
+        bookingsRes.status === 401 ||
+        bookingsRes.status === 403
+      ) {
+        return;
+      }
+
+      if (servicesRes.ok) {
+        const servicesData = await servicesRes.json();
+        setServices(
+          Array.isArray(servicesData)
+            ? servicesData
+            : servicesData.services || [],
+        );
+      }
+
+      if (bookingsRes.ok) {
+        const bookingsData = await bookingsRes.json();
+        setRequests(Array.isArray(bookingsData) ? bookingsData : []);
+      }
+
+      if (!servicesRes.ok || !bookingsRes.ok) {
+        toast.error("Some overview data could not be loaded.");
+      }
+    } catch (error) {
+      console.error("Failed to load overview data:", error);
+      toast.error("Could not load overview data. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    if (servicesRes.ok) {
-      const servicesData = await servicesRes.json();
-      setServices(
-        Array.isArray(servicesData)
-          ? servicesData
-          : servicesData.services || []
-      );
-    }
-
-    if (bookingsRes.ok) {
-      const bookingsData = await bookingsRes.json();
-      setRequests(Array.isArray(bookingsData) ? bookingsData : []);
-    }
-
-    if (!servicesRes.ok || !bookingsRes.ok) {
-      toast.error("Some overview data could not be loaded.");
-    }
-  } catch (error) {
-    console.error("Failed to load overview data:", error);
-    toast.error("Could not load overview data. Please try again.");
-  } finally {
-    setLoading(false);
-  }
-}, [isPending, technicianEmail, technicianName, userRole]);
+  }, [isPending, technicianEmail, technicianName, userRole]);
 
   useEffect(() => {
     loadOverviewData();
@@ -142,16 +144,16 @@ const loadOverviewData = useCallback(async () => {
   const totalServices = services.length;
   const approvedServicesCount = services.filter(isServiceApproved).length;
   const pendingRequestsCount = requests.filter(
-    (req) => req.status === "requested" || req.status === "pending"
+    (req) => req.status === "requested" || req.status === "pending",
   ).length;
   const completedJobsCount = requests.filter(
-    (req) => req.status === "completed"
+    (req) => req.status === "completed",
   ).length;
   const totalEarnings = requests
     .filter((req) => req.status === "completed")
     .reduce(
       (sum, req) => sum + Number(req.finalAmount ?? req.basePrice ?? 0),
-      0
+      0,
     );
 
   const recentRequests = requests.slice(0, 5);
@@ -358,7 +360,7 @@ const loadOverviewData = useCallback(async () => {
                     </span>
                     <span
                       className={`text-[11px] font-semibold uppercase px-2 py-0.5 rounded-md border ${getStatusBadge(
-                        req.status
+                        req.status,
                       )}`}
                     >
                       {req.status.replace("_", " ")}

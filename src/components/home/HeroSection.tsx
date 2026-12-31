@@ -1,15 +1,8 @@
-
 "use client";
 
-import { useState } from "react";
+import { ArrowRight, Clock, Search, ShieldCheck, Wrench } from "lucide-react";
 import { useRouter } from "next/navigation";
-import {
-  Search,
-  ArrowRight,
-  ShieldCheck,
-  Wrench,
-  Clock,
-} from "lucide-react";
+import { useState } from "react";
 
 export default function HeroSection() {
   const router = useRouter();
@@ -28,13 +21,10 @@ export default function HeroSection() {
   return (
     <section className="overflow-hidden border-b border-slate-800 bg-slate-900 px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-20">
       <div className="mx-auto max-w-7xl">
-
         {/* Main Hero */}
         <div className="grid items-center gap-12 lg:grid-cols-2">
-
           {/* Left Content */}
           <div className="space-y-7">
-
             <span className="inline-block rounded-full border border-teal-700/60 bg-teal-900/50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-teal-300">
               FixMate Repair Platform
             </span>
@@ -43,15 +33,13 @@ export default function HeroSection() {
               Broken Device?
               <br />
               Get It Fixed by
-              <span className="text-teal-400">
-                {" "}Verified Technicians
-              </span>
+              <span className="text-teal-400"> Verified Technicians</span>
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Book expert technicians for smartphones, laptops, AC,
-              and home appliances. Reliable repairs, transparent pricing,
-              and service you can trust.
+              Book expert technicians for smartphones, laptops, AC, and home
+              appliances. Reliable repairs, transparent pricing, and service you
+              can trust.
             </p>
 
             {/* Search Form */}
@@ -87,14 +75,12 @@ export default function HeroSection() {
 
           {/* Right Image */}
           <div className="relative mx-auto w-full max-w-xl">
-
             {/* Background decoration */}
             <div className="absolute -right-5 -top-5 h-32 w-32 rounded-full bg-teal-500/20 blur-3xl" />
             <div className="absolute -bottom-5 -left-5 h-32 w-32 rounded-full bg-blue-500/20 blur-3xl" />
 
             {/* Image Card */}
             <div className="relative overflow-hidden rounded-3xl border border-slate-700 bg-slate-800 p-2 shadow-2xl">
-
               <img
                 src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=85"
                 alt="Technician repairing electronic devices"
@@ -118,25 +104,19 @@ export default function HeroSection() {
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </div>
 
         {/* Trust Cards */}
         <div className="mt-16 grid grid-cols-1 gap-4 border-t border-slate-800 pt-8 sm:grid-cols-3">
-
           {/* Card 1 */}
           <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-800/40 p-4">
             <ShieldCheck className="h-6 w-6 shrink-0 text-teal-400" />
 
             <div>
-              <p className="text-sm font-bold text-white">
-                Verified Experts
-              </p>
-              <p className="text-xs text-slate-400">
-                Trusted technicians
-              </p>
+              <p className="text-sm font-bold text-white">Verified Experts</p>
+              <p className="text-xs text-slate-400">Trusted technicians</p>
             </div>
           </div>
 
@@ -145,9 +125,7 @@ export default function HeroSection() {
             <Clock className="h-6 w-6 shrink-0 text-teal-400" />
 
             <div>
-              <p className="text-sm font-bold text-white">
-                Fast Response
-              </p>
+              <p className="text-sm font-bold text-white">Fast Response</p>
               <p className="text-xs text-slate-400">
                 Convenient repair service
               </p>
@@ -159,15 +137,12 @@ export default function HeroSection() {
             <Wrench className="h-6 w-6 shrink-0 text-teal-400" />
 
             <div>
-              <p className="text-sm font-bold text-white">
-                Pay After Service
-              </p>
+              <p className="text-sm font-bold text-white">Pay After Service</p>
               <p className="text-xs text-slate-400">
                 Customer-first experience
               </p>
             </div>
           </div>
-
         </div>
       </div>
     </section>

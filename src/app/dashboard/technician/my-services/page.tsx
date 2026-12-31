@@ -1,17 +1,18 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import {
   Clock,
+  Loader2,
   MapPin,
+  Pencil,
   Plus,
   Trash2,
-  Pencil,
-  X,
   Upload,
-  Loader2,
+  X,
 } from "lucide-react";
+import Link from "next/link";
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -71,9 +72,8 @@ export default function MyServicesPage() {
 
   // Edit Modal State
   const editFileInputRef = useRef<HTMLInputElement | null>(null);
-  const [editingService, setEditingService] = useState<TechnicianService | null>(
-    null
-  );
+  const [editingService, setEditingService] =
+    useState<TechnicianService | null>(null);
   const [editForm, setEditForm] = useState({
     title: "",
     category: "Smartphone",
@@ -112,7 +112,7 @@ export default function MyServicesPage() {
       const headers = await getAuthHeaders();
       const res = await fetch(
         `${baseUrl}/services/technician/${encodeURIComponent(technicianEmail)}`,
-        { cache: "no-store", headers }
+        { cache: "no-store", headers },
       );
       if (res.ok) {
         const data = await res.json();
@@ -168,7 +168,7 @@ export default function MyServicesPage() {
   const handleEditChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setEditForm((prev) => ({ ...prev, [name]: value }));
@@ -212,12 +212,14 @@ export default function MyServicesPage() {
       {
         method: "POST",
         body,
-      }
+      },
     );
 
     const data = await res.json();
     if (!res.ok || !data?.success || !data?.data?.url) {
-      throw new Error(data?.error?.message || "Failed to upload image to ImgBB");
+      throw new Error(
+        data?.error?.message || "Failed to upload image to ImgBB",
+      );
     }
 
     return data.data.url as string;
@@ -267,11 +269,11 @@ export default function MyServicesPage() {
           prev.map((item) =>
             item._id === editingService._id
               ? { ...item, ...updatedPayload }
-              : item
-          )
+              : item,
+          ),
         );
         toast.success(
-          "Service updated! Status set to 'pending' for admin review."
+          "Service updated! Status set to 'pending' for admin review.",
         );
         closeEditModal();
       } else {
@@ -300,7 +302,7 @@ export default function MyServicesPage() {
           method: "PATCH",
           headers,
           body: JSON.stringify({ isAvailable: nextState }),
-        }
+        },
       );
 
       if (res.ok) {
@@ -308,13 +310,13 @@ export default function MyServicesPage() {
           prev.map((item) =>
             item._id === service._id
               ? { ...item, isAvailable: nextState }
-              : item
-          )
+              : item,
+          ),
         );
         toast.success(
           nextState
             ? "Service is now available."
-            : "Service marked as unavailable."
+            : "Service marked as unavailable.",
         );
       } else {
         const err = await res.json().catch(() => ({}));
@@ -427,7 +429,7 @@ export default function MyServicesPage() {
                     </span>
                     <span
                       className={`text-xs font-semibold capitalize px-2.5 py-1 rounded-lg border ${getStatusBadge(
-                        service.approvalStatus
+                        service.approvalStatus,
                       )}`}
                     >
                       {service.approvalStatus}
@@ -495,9 +497,7 @@ export default function MyServicesPage() {
                         className="inline-flex items-center gap-1 text-xs font-medium text-rose-400 hover:text-rose-300 disabled:opacity-60 px-2.5 py-1.5 rounded-lg hover:bg-rose-500/10 transition cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                        {deletingId === service._id
-                          ? "Deleting..."
-                          : "Delete"}
+                        {deletingId === service._id ? "Deleting..." : "Delete"}
                       </button>
                     </AlertDialogTrigger>
 
@@ -507,9 +507,8 @@ export default function MyServicesPage() {
                           Delete this service?
                         </AlertDialogTitle>
                         <AlertDialogDescription className="text-slate-400">
-                          This action cannot be undone. “{service.title}
-                          ” will be permanently removed from your
-                          services.
+                          This action cannot be undone. “{service.title}” will
+                          be permanently removed from your services.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
@@ -718,8 +717,8 @@ export default function MyServicesPage() {
                   {uploadingEditImage
                     ? "Uploading..."
                     : savingEdit
-                    ? "Saving..."
-                    : "Save Changes"}
+                      ? "Saving..."
+                      : "Save Changes"}
                 </button>
               </div>
             </form>

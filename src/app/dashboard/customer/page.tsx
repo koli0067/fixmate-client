@@ -1,22 +1,25 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
-import Link from "next/link";
 import {
-  ClipboardList,
-  Wrench,
-  CheckCircle2,
-  DollarSign,
   ArrowUpRight,
   Calendar,
+  CheckCircle2,
+  ClipboardList,
+  DollarSign,
   Loader2,
+  Wrench,
 } from "lucide-react";
+import Link from "next/link";
+import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { getValidToken } from "@/lib/jwt-token";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SERVER_BASE_URL || "http://localhost:5000";
+
+const FALLBACK_SERVICE_IMAGE =
+  "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=300";
 
 type BookingItem = {
   _id: string;
@@ -62,6 +65,7 @@ export default function CustomerDashboardPage() {
 
   const customerEmail = user?.email?.trim() || "";
   const customerName = user?.name?.trim() || "";
+  const userRole = (user?.role || "").toLowerCase();
 
   const [bookings, setBookings] = useState<BookingItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -79,7 +83,7 @@ export default function CustomerDashboardPage() {
               "Content-Type": "application/json",
               ...(token ? { Authorization: `Bearer ${token}` } : {}),
             },
-          }
+          },
         );
 
         if (!res.ok) {
@@ -92,43 +96,48 @@ export default function CustomerDashboardPage() {
       } catch (error) {
         console.error("Error loading customer overview:", error);
         toast.error(
-          error instanceof Error ? error.message : "Could not load your bookings"
+          error instanceof Error
+            ? error.message
+            : "Could not load your bookings",
         );
         setBookings([]);
       } finally {
         setLoading(false);
       }
     },
-    []
+    [],
   );
 
   useEffect(() => {
     if (isPending) return;
-    if (!customerEmail) {
+    if (!customerEmail || userRole !== "customer") {
       setLoading(false);
       return;
     }
     fetchCustomerBookings(customerEmail, customerName);
-  }, [isPending, customerEmail, customerName, fetchCustomerBookings]);
+  }, [
+    isPending,
+    customerEmail,
+    customerName,
+    userRole,
+    fetchCustomerBookings,
+  ]);
 
   const totalRequests = bookings.length;
 
   const activeJobs = bookings.filter((b) =>
     ["requested", "accepted", "in-progress", "in_progress"].includes(
-      (b.status || "").toLowerCase()
-    )
+      (b.status || "").toLowerCase(),
+    ),
   ).length;
 
   const completedJobs = bookings.filter(
-    (b) => (b.status || "").toLowerCase() === "completed"
+    (b) => (b.status || "").toLowerCase() === "completed",
   ).length;
 
   const totalSpent = bookings
     .filter((b) => (b.paymentStatus || "").toLowerCase() === "paid")
-    .reduce(
-      (sum, b) => sum + Number(b.finalAmount ?? b.basePrice ?? 0),
-      0
-    );
+    .reduce((sum, b) => sum + Number(b.finalAmount ?? b.basePrice ?? 0), 0);
 
   const recentBookings = bookings.slice(0, 5);
 
@@ -150,7 +159,8 @@ export default function CustomerDashboardPage() {
             Welcome back{user?.name ? `, ${user.name}` : ""}
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Overview of your repair requests, active jobs, and completed services.
+            Overview of your repair requests, active jobs, and completed
+            services.
           </p>
         </div>
 
@@ -228,7 +238,9 @@ export default function CustomerDashboardPage() {
       <div className="bg-[#131b2e] border border-slate-800/80 rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-semibold text-white">Recent Activity</h2>
+            <h2 className="text-lg font-semibold text-white">
+              Recent Activity
+            </h2>
             <p className="text-xs text-slate-400 mt-0.5">
               Your latest repair requests and status updates
             </p>
@@ -266,11 +278,13 @@ export default function CustomerDashboardPage() {
                 >
                   <div className="flex items-center gap-3.5">
                     <img
-                      src={
-                        booking.serviceImage ||
-                        "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=300"
-                      }
+                      src={booking.serviceImage || FALLBACK_SERVICE_IMAGE}
                       alt={booking.serviceTitle}
+                      onError={(e) => {
+                        if (e.currentTarget.src !== FALLBACK_SERVICE_IMAGE) {
+                          e.currentTarget.src = FALLBACK_SERVICE_IMAGE;
+                        }
+                      }}
                       className="w-12 h-12 rounded-xl object-cover border border-slate-800 shrink-0"
                     />
                     <div>
@@ -297,7 +311,7 @@ export default function CustomerDashboardPage() {
                   <div className="flex items-center gap-2 self-end sm:self-center">
                     <span
                       className={`text-xs font-medium px-2.5 py-1 rounded-lg border capitalize ${getStatusBadge(
-                        booking.status
+                        booking.status,
                       )}`}
                     >
                       {booking.status}

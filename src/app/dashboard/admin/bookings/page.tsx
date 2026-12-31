@@ -71,7 +71,7 @@ export default function AdminAllBookingsPage() {
     } catch (error) {
       console.error(error);
       toast.error(
-        error instanceof Error ? error.message : "Could not load bookings."
+        error instanceof Error ? error.message : "Could not load bookings.",
       );
     } finally {
       setLoading(false);
@@ -168,7 +168,7 @@ export default function AdminAllBookingsPage() {
                     <td className="py-3.5 px-4">
                       <span
                         className={`text-xs font-semibold capitalize px-2.5 py-1 rounded-lg border ${getStatusStyle(
-                          b.status
+                          b.status,
                         )}`}
                       >
                         {b.status}
